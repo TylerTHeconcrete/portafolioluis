@@ -1,0 +1,608 @@
+<!--
+  Author: AI-Generated (Gemini)
+  Purpose: A single-file, professional, responsive HTML web page to serve as a personal portfolio for displaying completed laboratory reports and class assignments.
+  
+  Quick Personalization Instructions:
+  1. Save this file as "portfolio.html" on your computer.
+  2. Open this file in a text editor (like VS Code, Notepad++, or Sublime Text).
+  3. Find comments that start with " TODO:" or " CHANGE..." to quickly locate areas you need to personalize, such as your name, photo, course title, and contact information.-->
+  <!--4. To add your own reports, find the " REPORT & ASSIGNMENT CARDS START HERE " section. Copy an existing `<article class="report-card">` block and paste it. Then, update the title, description, date, and most importantly, the PDF link in the `onclick` attribute of the button.
+
+  Deployment Options:
+  This is a static website, so it's easy to host for free. You can upload this single HTML file (along with your report PDFs in a folder) to services like GitHub Pages, Netlify, or even a public folder on Google Drive.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- TODO: CHANGE THE SITE TITLE -->
+    <title>Luis Fernando Pérez Pérez - Portafolio</title>
+    <link rel="icon" type="image/png" href="https://thenounproject.com/browse/icons/term/favicon/">
+
+    <!-- External CDN for Icons (Font Awesome) - Optional -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- External CDN for Fonts (Google Fonts) - Optional -->
+    <!-- To change the font, uncomment the lines below and update the font-family in the CSS :root variables. -->
+    <!--
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    -->
+
+    <style>
+        /* --- Embedded CSS --- */
+
+        /* 
+        ========================================
+        --- 1. CUSTOMIZATION VARIABLES ---
+        ========================================
+        Quickly change the site's appearance by editing these values.
+        */
+        :root {
+            /* TODO: CHANGE ACCENT COLOR */
+            --accent-color: #005A9C; /* A professional blue */
+            --accent-color-hover: #003F6E;
+
+            /* Fonts */
+            /* --font-primary: 'Lato', sans-serif; */       /* For body text - uncomment if using Google Fonts */
+            /* --font-secondary: 'Roboto Slab', serif; */   /* For headings - uncomment if using Google Fonts */
+            --font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-secondary: Georgia, serif;
+
+            /* Light Theme */
+            --bg-color-light: #F4F6F8;
+            --text-color-light: #333333;
+            --card-bg-light: #FFFFFF;
+            --header-bg-light: #FFFFFF;
+            --border-color-light: #E0E0E0;
+            --shadow-light: 0 4px 12px rgba(0,0,0,0.08);
+
+            /* Dark Theme */
+            --bg-color-dark: #121212;
+            --text-color-dark: #EAEAEA;
+            --card-bg-dark: #1E1E1E;
+            --header-bg-dark: #1E1E1E;
+            --border-color-dark: #444444;
+            --shadow-dark: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        /* 
+        ========================================
+        --- 2. GENERAL STYLES & THEME SETUP ---
+        ========================================
+        */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            line-height: 1.6;
+        }
+        
+        body.light-theme {
+            background-color: var(--bg-color-light);
+            color: var(--text-color-light);
+        }
+
+        body.dark-theme {
+            background-color: var(--bg-color-dark);
+            color: var(--text-color-dark);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-secondary);
+            margin-top: 0;
+        }
+        
+        /* 
+        ========================================
+        --- 3. HEADER & PROFILE SECTION ---
+        ========================================
+        */
+        .site-header {
+            padding: 25px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        body.light-theme .site-header { border-color: var(--border-color-light); }
+        body.dark-theme .site-header { border-color: var(--border-color-dark); }
+        
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-photo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+        }
+
+        .profile-text h1 {
+            margin-bottom: 5px;
+            font-size: 2rem;
+        }
+
+        .profile-text .course-title {
+            margin: 0;
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .contact-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 0.9rem;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .theme-switcher {
+            background: none;
+            border: 1px solid;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        
+        body.light-theme .theme-switcher { color: var(--text-color-light); border-color: var(--border-color-light); }
+        body.dark-theme .theme-switcher { color: var(--text-color-dark); border-color: var(--border-color-dark); }
+        
+        .theme-switcher:hover {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        /* 
+        ========================================
+        --- 4. CONTROLS & REPORT GRID ---
+        ========================================
+        */
+        .controls {
+            margin-bottom: 30px;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: 1px solid;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+
+        body.light-theme #searchInput {
+            background-color: var(--card-bg-light);
+            border-color: var(--border-color-light);
+            color: var(--text-color-light);
+        }
+
+        body.dark-theme #searchInput {
+            background-color: var(--card-bg-dark);
+            border-color: var(--border-color-dark);
+            color: var(--text-color-dark);
+        }
+        
+        #searchInput:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px var(--accent-color);
+        }
+        
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .report-card {
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body.light-theme .report-card {
+            background-color: var(--card-bg-light);
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-color-light);
+        }
+        
+        body.dark-theme .report-card {
+            background-color: var(--card-bg-dark);
+            box-shadow: var(--shadow-dark);
+            border: 1px solid var(--border-color-dark);
+        }
+        
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+        }
+
+        body.dark-theme .report-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        }
+
+        .report-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+        
+        .report-card .description {
+            flex-grow: 1; /* Pushes the button to the bottom */
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .report-card .date {
+            font-size: 0.9rem;
+            font-weight: bold;
+            opacity: 0.7;
+            margin-bottom: 20px;
+        }
+
+        .view-report-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            align-self: flex-start; /* Aligns button to the left */
+            transition: background-color 0.2s ease;
+        }
+
+        .view-report-btn:hover {
+            background-color: var(--accent-color-hover);
+        }
+
+        #no-results {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+        }
+
+        /* 
+        ========================================
+        --- 5. FOOTER ---
+        ========================================
+        */
+        .site-footer {
+            margin-top: 50px;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid;
+        }
+        
+        body.light-theme .site-footer { border-color: var(--border-color-light); }
+        body.dark-theme .site-footer { border-color: var(--border-color-dark); }
+        
+        .site-footer p {
+            margin: 5px 0;
+            opacity: 0.7;
+        }
+
+        /* 
+        ========================================
+        --- 6. RESPONSIVE DESIGN ---
+        ========================================
+        */
+        @media (max-width: 768px) {
+            .profile-info {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+            }
+            .site-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+    </style>
+</head>
+<body class="light-theme">
+
+    <div class="container">
+        <header class="site-header">
+            <div class="profile-info">
+                <!-- TODO: CHANGE PHOTO: Replace the image source below with your own photo -->
+                <img src="./Perfil.jpg" alt="Foto de perfil" class="profile-photo">
+                
+                <div class="profile-text">
+                    <!-- TODO: CHANGE NAME: Replace 'John Doe' with your full name -->
+                    <h1>Luis Fernando Pérez Pérez</h1>
+                    <!-- TODO: CHANGE COURSE: Replace with your course title -->
+                    <p class="course-title">Ingeniería Mecatrónica - 5to semestre</p>
+                    <div class="contact-info">
+                        <!-- TODO: CHANGE EMAIL -->
+                        <a href="lufeperezpe@ittepic.edu.mx" aria-label="Email John Doe"><i class="fas fa-envelope"></i> lufeperezpe@ittepic.edu.mx</a>
+                        <!-- TODO: CHANGE PHONE (Optional) -->
+                        
+                    </div>
+                    <a > Número de control: 23400789</a> <a>        Grupo: 11B</a>
+                </div>
+            </div>
+            
+            <button class="theme-switcher" id="themeSwitcher" aria-label="Toggle dark mode">
+                <i id="theme-icon" class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <main>
+            <section class="controls" aria-label="Report Controls">
+                <input type="search" id="searchInput" placeholder="Buscar archivos por título, descripción o fecha" aria-label="Buscar informes por título, descripción o fecha">
+            </section>
+
+            <section class="reports-section" aria-labelledby="reports-heading">
+                <h2 id="reports-heading" style="display: none;">Completed Reports</h2>
+                <div class="report-grid" id="reportGrid">
+                    
+                    <!-- 
+                    ========================================
+                    --- REPORT & ASSIGNMENT CARDS START HERE ---
+                    ========================================
+                    INSTRUCTIONS:
+                    - To add a new report, copy and paste one of the entire <article class="report-card">...</article> blocks.
+                    - Change the <h3> for the title.
+                    - Change the <p class="description"> for the summary.
+                    - Change the <p class="date"> for the completion date.
+                    - IMPORTANT: In the <button>, change the file path 'reports/experiment1.pdf' to the actual path of your PDF file.
+                    
+                    File Path Help:
+                    - Local Path: If your PDF is in a folder named "reports" next to this HTML file, the path is 'reports/your-file-name.pdf'. This works when you open the HTML file from your computer.
+                    - Hosted Link: If you've uploaded your PDF to Google Drive or another service, paste the public shareable link there instead.
+                    -->
+
+                    <!-- EXAMPLE REPORT CARD 1 -->
+                    <article class="report-card">
+                        <h3>Reporte de práctica - Sensor crepuscular </h3>
+                        <p class="description">Un sensor crepuscular es un dispositivo que detecta la cantidad de luz ambiental y activa o desactiva automáticamente un circuito eléctrico según la iluminación.</p>
+                       <p class="date"><strong>Fecha:</strong> Septiembre 2025</p>
+                        <!-- TODO: Replace link below with your actual PDF Cambiar el id-->
+                        <button class="view-report-btn" onclick="window.open('https://drive.google.com/file/d/1mMFOsuqKLDvblHC_MWi7g0fMDg2YxrAn/view?usp=sharing', '_blank')" aria-label="Ver Reporte unidad 1 Practica 1">
+                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        </button>
+
+                    </article>
+
+                    <!-- EXAMPLE REPORT CARD 2 -->
+                    <article class="report-card">
+                        <h3>Reporte de práctica - Rectificador de onda completa </h3>
+                        <p class="description">Un rectificador de onda completa es un circuito electrónico que convierte toda la corriente alterna (CA) en corriente directa (CD), aprovechando ambos semiciclos de la señal. Utiliza diodos dispuestos de forma que permiten el paso de la corriente en una sola dirección durante todo el ciclo, obteniendo así una salida más continua y eficiente.</p>
+                       <p class="date"><strong>Fecha:</strong> Septiembre 2025</p>
+                        <!-- TODO: Replace link below with your actual PDF Cambiar el id-->
+                        <button class="view-report-btn" onclick="window.open('https://drive.google.com/file/d/1V8L0DFx82ErvmRNBwZieTTavJT1dMlXQ/view?usp=drive_link', '_blank')" aria-label="Ver Reporte unidad 1 Practica 1">
+                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        </button>
+
+                    </article>
+                    
+                    <!-- EXAMPLE REPORT CARD 3 -->
+                    <article class="report-card">
+                        <h3>Reporte de práctica - Rectificador de media onda </h3>
+                        <p class="description">Un rectificador de media onda es un circuito electrónico que convierte la corriente alterna (CA) en corriente directa (CD) utilizando solo uno de los semiciclos de la señal. Emplea un diodo que permite el paso de la corriente en una sola dirección, bloqueando el semiciclo opuesto y generando una salida pulsante.</p>
+                       <p class="date"><strong>Fecha:</strong> Septiembre 2025</p>
+                        <!-- TODO: Replace link below with your actual PDF Cambiar el id-->
+                        <button class="view-report-btn" onclick="window.open('https://drive.google.com/file/d/1Vn0wxHoIiBquPS1q5OcgF4CPDE9jWE87/view?usp=drive_link', '_blank')" aria-label="Ver Reporte unidad 1 Practica 1">
+                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        </button>
+
+                    </article>
+                    
+                    <article class="report-card">
+                        <h3>Reporte de práctica - Sensor de temperatura </h3>
+                        <p class="description">Un sensor de temperatura es un dispositivo que mide el nivel de calor o frío de un objeto o entorno y lo convierte en una señal eléctrica. Puede usar distintos principios de funcionamiento, como la variación de resistencia, voltaje o corriente, según el tipo de sensor (por ejemplo, termistor, termopar o sensor digital).</p>
+                       <p class="date"><strong>Fecha:</strong> Octubre 2025</p>
+                        <!-- TODO: Replace link below with your actual PDF Cambiar el id-->
+                        <button class="view-report-btn" onclick="window.open('https://drive.google.com/file/d/1P_7LSpqnrF8GCY1g0joHAUY0S8NVkjQo/view?usp=drive_link', '_blank')" aria-label="Ver Reporte unidad 1 Practica 1">
+                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        </button>
+
+                    </article>
+
+                    <article class="report-card">
+                        <h3>Reporte de práctica - Rectificador fuente de diodo</h3>
+                        <p class="description">Un rectificador con fuente de diodo es un circuito que transforma la corriente alterna (CA) en corriente directa (CD) utilizando diodos como componentes principales. Los diodos permiten el paso de la corriente en una sola dirección, eliminando los semiciclos negativos de la señal de entrada y obteniendo así una salida de corriente continua, que puede filtrarse y estabilizarse para alimentar dispositivos electrónicos.</p>
+                       <p class="date"><strong>Fecha:</strong> Octubre 2025</p>
+                        <!-- TODO: Replace link below with your actual PDF Cambiar el id-->
+                        <button class="view-report-btn" onclick="window.open('https://drive.google.com/file/d/1PjUeGHGJRhZf-CvSO8QjdQvQpFHsb4Mx/view?usp=sharing', '_blank')" aria-label="Ver Reporte unidad 1 Practica 1">
+                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        </button>
+
+                    </article>
+
+                    <article class="report-card">
+                        <h3>Resumen - Amplificadores Operacionales</h3>
+                        <p class="description">Los amplificadores operacionales son circuitos integrados capaces de amplificar señales eléctricas muy pequeñas. Tienen una alta ganancia de voltaje y cuentan con dos entradas (inversora y no inversora) y una salida. Se utilizan en una gran variedad de aplicaciones electrónicas, como filtros, comparadores, sumadores y controladores, gracias a su precisión y versatilidad.</p>
+                       <p class="date"><strong>Fecha:</strong> Noviembre 2025</p>
+                        <!-- TODO: Replace link below with your actual PDF Cambiar el id-->
+                        <button class="view-report-btn" onclick="window.open('https://drive.google.com/file/d/1orvGaZ7DVstLa8unpQlqHPxAuj4noTjj/view?usp=drive_link', '_blank')" aria-label="Ver Reporte unidad 1 Practica 1">
+                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        </button>
+
+                    </article>
+
+                    <article class="report-card">
+                        <h3>Reporte de practica - Sensor magnético</h3>
+                        <p class="description">Un sensor magnético es un dispositivo que detecta la presencia, intensidad o cambios en un campo magnético. Convierte esa variación en una señal eléctrica que puede ser procesada por un circuito. Se usa comúnmente para medir velocidad, posición o proximidad, y puede basarse en diferentes principios, como el efecto Hall, la magnetorresistencia o el reed switch.
+
+                        </p>
+                       <p class="date"><strong>Fecha:</strong> Noviembre 2025</p>
+                        <!-- TODO: Replace link below with your actual PDF Cambiar el id-->
+                        <button class="view-report-btn" onclick="window.open('https://drive.google.com/file/d/1Tys67BByahMIk58vEWsOapqLmpv2SgxR/view?usp=drive_link', '_blank')" aria-label="Ver Reporte unidad 1 Practica 1">
+                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        </button>
+
+                    </article>
+
+                    <article class="report-card">
+                        <h3>Reporte de practica - Sensor de sonido</h3>
+                        <p class="description">Un sensor de sonido es un dispositivo que detecta las ondas sonoras del entorno y las convierte en señales eléctricas. Generalmente utiliza un micrófono o un transductor piezoeléctrico para captar las vibraciones del aire producidas por el sonido.
+                        </p>
+                       <p class="date"><strong>Fecha:</strong> Noviembre 2025</p>
+                        <!-- TODO: Replace link below with your actual PDF Cambiar el id-->
+                        <button class="view-report-btn" onclick="window.open('https://drive.google.com/file/d/18spentSNRTIhbxcT64KfEjdUqsX1x7aN/view?usp=drive_link', '_blank')" aria-label="Ver Reporte unidad 1 Practica 1">
+                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        </button>
+
+                    </article>
+
+                     <article class="report-card">
+                        <h3>Reporte de practica - Sensor de impacto</h3>
+                        <p class="description">Un sensor de impacto es un dispositivo que detecta golpes, vibraciones o movimientos bruscos en una superficie u objeto. Convierte esa fuerza mecánica en una señal eléctrica que puede activar una alarma, registrar un evento o detener un sistema.</p>
+                       <p class="date"><strong>Fecha:</strong> Noviembre 2025</p>
+                        <!-- TODO: Replace link below with your actual PDF Cambiar el id-->
+                        <button class="view-report-btn" onclick="window.open('https://drive.google.com/file/d/1aZWPoj_ugmt6yMwmioqrccuM1nDp5RhP/view?usp=drive_link', '_blank')" aria-label="Ver Reporte unidad 1 Practica 1">
+                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        </button>
+
+                    </article>
+
+                    <article class="report-card">
+                        <h3>Reporte de practica - Sensor de inclinación</h3>
+                        <p class="description">Un sensor de inclinación es un dispositivo que detecta cambios en el ángulo o posición de un objeto respecto a la gravedad. Convierte esa variación en una señal eléctrica que indica el grado de inclinación. Puede funcionar mediante interruptores de mercurio, acelerómetros o sensores MEMS, y se utiliza en sistemas de seguridad, robótica y dispositivos móviles.</p>
+                       <p class="date"><strong>Fecha:</strong> Noviembre 2025</p>
+                        <!-- TODO: Replace link below with your actual PDF Cambiar el id-->
+                        <button class="view-report-btn" onclick="window.open('https://drive.google.com/drive/folders/1ie5DBSQzzYC8QW7WfIrOthbxQc3SdQ8h?usp=sharing', '_blank')" aria-label="Ver Reporte unidad 1 Practica 1">
+                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        </button>
+
+                    </article>
+
+                    <article class="report-card">
+                        <h3>Reporte de practica - Sumador de voltaje</h3>
+                        <p class="description">Un sumador de voltaje es un circuito electrónico que combina varias señales de entrada y entrega una salida proporcional a la suma de sus voltajes. Generalmente se implementa con un amplificador operacional configurado como sumador, permitiendo agregar señales analógicas de forma precisa.</p>
+                       <p class="date"><strong>Fecha:</strong> Noviembre 2025</p>
+                        <!-- TODO: Replace link below with your actual PDF Cambiar el id-->
+                        <button class="view-report-btn" onclick="window.open('https://drive.google.com/drive/folders/1NsJ37f6uZM8gSM7YR5fScQ0J-OEu0JsU?usp=sharing', '_blank')" aria-label="Ver Reporte unidad 1 Practica 1">
+                            <i class="fas fa-file-pdf"></i> Ver PDF
+                        </button>
+
+                    </article>
+                    <!-- ADD MORE REPORT CARDS HERE BY COPYING THE BLOCKS ABOVE -->
+
+                </div>
+                <p id="no-results">No reports found matching your search.</p>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>Instituto Tecnológico de Tepic - Tepic, Nayarit </p>
+            <!-- TODO: UPDATE YEAR AND NAME -->
+            <p>&copy; 2025. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- Embedded JavaScript ---
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- THEME MANAGEMENT ---
+            const themeSwitcher = document.getElementById('themeSwitcher');
+            const themeIcon = document.getElementById('theme-icon');
+
+            // Function to apply the selected theme
+            const applyTheme = (theme) => {
+                if (theme === 'dark') {
+                    document.body.classList.remove('light-theme');
+                    document.body.classList.add('dark-theme');
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                } else {
+                    document.body.classList.remove('dark-theme');
+                    document.body.classList.add('light-theme');
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                }
+            };
+
+            // Function to toggle and save the theme
+            const toggleTheme = () => {
+                const currentTheme = localStorage.getItem('portfolio-theme') || 'light';
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                localStorage.setItem('portfolio-theme', newTheme);
+                applyTheme(newTheme);
+            };
+            
+            // Set initial theme on page load
+            const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+            applyTheme(savedTheme);
+
+            // Add event listener for the theme switcher button
+            themeSwitcher.addEventListener('click', toggleTheme);
+
+            // --- SEARCH FILTER ---
+            const searchInput = document.getElementById('searchInput');
+            const reportGrid = document.getElementById('reportGrid');
+            const reportCards = reportGrid.getElementsByClassName('report-card');
+            const noResultsMessage = document.getElementById('no-results');
+
+            const filterReports = () => {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                for (let card of reportCards) {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const description = card.querySelector('.description').textContent.toLowerCase();
+                    const date = card.querySelector('.date').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || description.includes(searchTerm) || date.includes(searchTerm)) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+
+                // Show or hide the "no results" message
+                if (visibleCount === 0) {
+                    noResultsMessage.style.display = 'block';
+                } else {
+                    noResultsMessage.style.display = 'none';
+                }
+            };
+
+            // Add event listener for the search input
+            searchInput.addEventListener('input', filterReports);
+        });
+    </script>
+</body>
+</html>
